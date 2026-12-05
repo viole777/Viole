@@ -36,6 +36,7 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 90px;
+      overflow-x: hidden;
     }
 
     body {
@@ -53,6 +54,7 @@
 
     img {
       max-width: 100%;
+      height: auto;
     }
 
     .wrap {
@@ -125,6 +127,9 @@
     }
 
     .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 11px 15px;
       border: 1px solid var(--line);
       font-size: 11px;
@@ -171,6 +176,7 @@
 
     .eyebrow {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
       color: var(--lime);
@@ -226,7 +232,10 @@
     }
 
     .hero-action {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       padding: 14px 17px;
       border: 1px solid var(--lime);
       color: var(--lime);
@@ -305,6 +314,8 @@
 
     .section-head {
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1px solid var(--line);
@@ -494,7 +505,10 @@
 
     .project-link,
     .demo-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       padding: 11px 13px;
       font-size: 12px;
       transition: .2s ease;
@@ -707,6 +721,9 @@
     }
 
     .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       border-bottom: 1px solid var(--line);
       padding-bottom: 7px;
       transition: .2s ease;
@@ -734,6 +751,12 @@
     .footer-links {
       display: flex;
       gap: 22px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
 
     .footer-links a:hover {
@@ -813,7 +836,7 @@
       }
 
       .hero-side {
-        max-width: 340px;
+        max-width: 100%;
         padding-left: 18px;
         font-size: 14px;
       }
@@ -929,7 +952,7 @@
       .brand-mark { width: 27px; height: 27px; font-size: 14px; }
       .nav-cta { max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
 
-      h1 { font-size: clamp(52px, 17vw, 78px); }
+      h1 { font-size: clamp(48px, 16vw, 64px); }
       .hero { padding-top: 112px; }
       .eyebrow { font-size: 9px; letter-spacing: .04em; }
       .hero-description { font-size: 15px; line-height: 1.55; }
@@ -945,6 +968,15 @@
       .project-visual { margin-inline: -1px; }
       .contact h2 { font-size: clamp(42px, 14vw, 64px); }
       .contact-link { width: 100%; text-align: center; }
+    }
+
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 20px); }
+      .hero { padding-top: 104px; }
+      section { padding: 56px 0; }
+      .project h3 { font-size: 30px; }
+      .contact h2 { font-size: clamp(38px, 13vw, 56px); }
+      .nav-cta { max-width: 132px; }
     }
   </style>
 </head>
