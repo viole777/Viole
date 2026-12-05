@@ -1,6 +1,6 @@
-# Viole — Portfólio
+# Luiz Guilherme (Viole) — Portfólio
 
-Portfólio pessoal de Viole, desenvolvedor web full-stack. Site estático em HTML/CSS, publicado no GitHub Pages.
+Portfólio pessoal de Luiz Guilherme (Viole), desenvolvedor web full-stack. Site estático em HTML/CSS, publicado no GitHub Pages.
 
 **Site:** https://viole777.github.io/Viole/
 
