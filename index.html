@@ -23,7 +23,7 @@
       --ink: #111014;
       --ink-soft: #17151b;
       --paper: #f3f0e9;
-      --muted: #aaa5b0;
+      --muted: #b9b3be;
       --line: rgba(243,240,233,.15);
       --violet: #a891ff;
       --lime: #d5f36b;
@@ -37,6 +37,7 @@
       scroll-behavior: smooth;
       scroll-padding-top: 90px;
       overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -45,7 +46,11 @@
       color: var(--paper);
       font-family: "Space Grotesk", sans-serif;
       overflow-x: hidden;
+      overflow-x: clip;
+      overflow-wrap: break-word;
     }
+
+    h1, h2, h3 { overflow-wrap: break-word; }
 
     a {
       color: inherit;
@@ -666,6 +671,95 @@
       color: var(--violet);
     }
 
+
+    /* ================= RESULTS ================= */
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .result {
+      min-height: 200px;
+      padding: 26px;
+      background: var(--ink);
+    }
+
+    .result strong {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--lime);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .result h3 {
+      margin: 0 0 12px;
+      font: 600 22px/1.15 Syne, sans-serif;
+      letter-spacing: -.04em;
+    }
+
+    .result p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .result p + p { margin-top: 10px; }
+
+    .result a {
+      color: var(--violet);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result a:hover { color: var(--paper); border-color: var(--violet); }
+
+    .results-note {
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ================= ABOUT PHOTO ================= */
+
+    .intro {
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 60px;
+    }
+
+    .about-photo {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 30%;
+      border: 1px solid var(--line);
+    }
+
+    .about-photo figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .06em;
+      line-height: 1.6;
+    }
+
+    .about-photo figcaption b {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
     /* ================= CONTACT ================= */
 
     .contact {
@@ -831,9 +925,18 @@
       .intro,
       .project,
       .project.reverse {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 35px;
       }
+
+      .hero-grid > *,
+      .project > *,
+      .intro > * { min-width: 0; }
+
+      .about-photo { max-width: 340px; }
+
+      .results-grid { grid-template-columns: minmax(0, 1fr); }
+      .result { min-height: 0; padding: 22px; }
 
       .hero-side {
         max-width: 100%;
@@ -886,7 +989,8 @@
 
       .project-gallery img {
         height: auto;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: auto;
+        max-height: 460px;
         object-fit: contain;
       }
 
@@ -951,8 +1055,9 @@
       .brand { font-size: 18px; gap: 8px; }
       .brand-mark { width: 27px; height: 27px; font-size: 14px; }
       .nav-cta { max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
+      .ticker { max-width: 100vw; }
 
-      h1 { font-size: clamp(48px, 16vw, 64px); }
+      h1 { font-size: clamp(42px, 12.5vw, 56px); line-height: .95; }
       .hero { padding-top: 112px; }
       .eyebrow { font-size: 9px; letter-spacing: .04em; }
       .hero-description { font-size: 15px; line-height: 1.55; }
@@ -968,6 +1073,19 @@
       .project-visual { margin-inline: -1px; }
       .contact h2 { font-size: clamp(42px, 14vw, 64px); }
       .contact-link { width: 100%; text-align: center; }
+    }
+
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 24px); }
+      .brand { font-size: 17px; }
+      .nav-cta { max-width: 118px; padding: 9px 10px; font-size: 10px; }
+      h1 { font-size: clamp(40px, 12vw, 52px); }
+      .hero { padding-top: 108px; }
+      .hero-role { font-size: 15px; }
+      .project h3 { font-size: 30px; }
+      .intro h3 { font-size: 28px; }
+      .about-photo { max-width: 300px; }
+      .contact h2 { font-size: clamp(38px, 12.5vw, 54px); }
     }
 
     @media (max-width: 360px) {
@@ -992,6 +1110,7 @@
       </a>
 
       <ul>
+        <li><a href="#resultados">Resultados / Results</a></li>
         <li><a href="#sobre">Sobre / About</a></li>
         <li><a href="#projetos">Projetos / Work</a></li>
         <li><a href="#servicos">Serviços / Services</a></li>
@@ -1068,7 +1187,7 @@
 
       <div class="section-head">
         <h2>Projetos / Selected Work</h2>
-        <span class="section-number mono">01 / 05</span>
+        <span class="section-number mono">01 / 06</span>
       </div>
 
       <!-- GACHA -->
@@ -1266,13 +1385,84 @@
     </div>
   </section>
 
+
+  <!-- RESULTS -->
+  <section id="resultados">
+    <div class="wrap">
+
+      <div class="section-head">
+        <h2>Resultados / Results</h2>
+        <span class="section-number mono">02 / 06</span>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result">
+          <strong>Projeto Sentinela · TCC 2026</strong>
+          <h3>Sistema hospitalar no ar, com demonstração ao vivo.</h3>
+          <p>
+            Sistema web para gerenciamento de atendimento hospitalar, desenvolvido como
+            Projeto Integrador / TCC: cadastro de pacientes, triagem com classificação
+            de risco, farmácia clínica e almoxarifado com baixa de estoque por FEFO.
+          </p>
+          <p>
+            Demonstração ao vivo em
+            <a href="https://projeto-sentinela-rwir.onrender.com/" target="_blank" rel="noopener noreferrer">projeto-sentinela-rwir.onrender.com</a>
+            e código aberto em
+            <a href="https://github.com/viole777/Projeto-Sentinela" target="_blank" rel="noopener noreferrer">github.com/viole777/Projeto-Sentinela</a>.
+            Apresentação do TCC em 10 de dezembro de 2026.
+          </p>
+        </div>
+
+        <div class="result">
+          <strong>Jogo Gacha · projeto pessoal</strong>
+          <h3>Aplicação full-stack concluída.</h3>
+          <p>
+            Jogo de coleção e batalha com invocação de personagens, equipes, PvP,
+            missões e ranking, com login, APIs e persistência de progresso.
+            Código em
+            <a href="https://github.com/viole777/jogo-gacha" target="_blank" rel="noopener noreferrer">github.com/viole777/jogo-gacha</a>.
+          </p>
+        </div>
+
+        <div class="result">
+          <strong>ViolePoems · projeto pessoal</strong>
+          <h3>Plataforma de poemas publicada e no ar.</h3>
+          <p>
+            Plataforma web para publicar e compartilhar poemas, com navegação,
+            páginas de publicação e formulários validados.
+            No ar em
+            <a href="https://viole777.github.io/ViolePoems/" target="_blank" rel="noopener noreferrer">viole777.github.io/ViolePoems</a>.
+          </p>
+        </div>
+
+        <div class="result">
+          <strong>Intercâmbio · Londres</strong>
+          <h3>Experiência internacional, com vivência em inglês.</h3>
+          <p>
+            Intercâmbio em Londres, na Inglaterra. A foto na seção Sobre foi tirada
+            lá, em frente ao Big Ben. Projetos internacionais são bem-vindos —
+            communication in English is welcome.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="results-note">
+        Sem depoimentos inventados: os resultados acima são os projetos publicados
+        e verificáveis — repositórios, demonstrações ao vivo e a apresentação do TCC.
+      </p>
+
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section id="servicos">
     <div class="wrap">
 
       <div class="section-head">
         <h2>Serviços / Services</h2>
-        <span class="section-number mono">02 / 05</span>
+        <span class="section-number mono">03 / 06</span>
       </div>
 
       <div class="services-grid">
@@ -1317,7 +1507,7 @@
 
       <div class="section-head">
         <h2>Como trabalho / Process</h2>
-        <span class="section-number mono">03 / 05</span>
+        <span class="section-number mono">04 / 06</span>
       </div>
 
       <div class="process-grid">
@@ -1350,11 +1540,17 @@
 
       <div class="section-head">
         <h2>Sobre / About</h2>
-        <span class="section-number mono">04 / 05</span>
+        <span class="section-number mono">05 / 06</span>
       </div>
 
       <div class="intro">
 
+        <figure class="about-photo">
+          <img src="foto-londres.jpg" alt="Luiz Guilherme em Londres, em frente ao Big Ben, durante seu intercâmbio" loading="lazy">
+          <figcaption><b>Luiz Guilherme — Londres, Inglaterra.</b><br>Foto do intercâmbio, em frente ao Big Ben.</figcaption>
+        </figure>
+
+        <div>
         <h3>
           Estudante de Desenvolvimento Web e desenvolvedor Full-Stack.
         </h3>
@@ -1372,9 +1568,15 @@
           </p>
 
           <p>
+            Fiz intercâmbio em Londres, onde a foto ao lado foi tirada em frente ao
+            Big Ben.
+          </p>
+
+          <p>
             <strong>Também aceito projetos internacionais.</strong>
             Communication in English is welcome.
           </p>
+        </div>
         </div>
 
       </div>
@@ -1387,7 +1589,7 @@
 
       <div class="section-head">
         <h2>Tecnologias / Stack</h2>
-        <span class="section-number mono">05 / 05</span>
+        <span class="section-number mono">06 / 06</span>
       </div>
 
       <div class="skills">
