@@ -13,21 +13,23 @@
 
   <title>Luiz Guilherme — Web Developer</title>
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111014'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='%23a891ff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111014'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --ink: #111014;
-      --ink-soft: #17151b;
-      --paper: #f3f0e9;
-      --muted: #b9b3be;
-      --line: rgba(243,240,233,.15);
-      --violet: #a891ff;
-      --lime: #d5f36b;
-      --pink: #ff8da1;
+      --ink: #0a0a0c;
+      --ink-soft: #100f12;
+      --paper: #ece7dd;
+      --muted: #9a958c;
+      --line: rgba(236,231,221,.14);
+      --gold: #c9a227;
+      --gold-bright: #d4af37;
+      --blood: #b3122e;
+      --blood-bright: #d21f3c;
+      --rose: #d6455a;
       --max: 1180px;
     }
 
@@ -53,6 +55,27 @@
     h1 { overflow-wrap: normal; }
 
     h2, h3 { overflow-wrap: break-word; }
+
+    /* gothic cyberpunk texture: scanlines + film grain, fixed, never blocks clicks */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+      opacity: .28;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: .05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    }
 
     a {
       color: inherit;
@@ -83,7 +106,7 @@
       top: 0;
       width: 100%;
       border-bottom: 1px solid var(--line);
-      background: rgba(17,16,20,.84);
+      background: rgba(10,10,12,.86);
       backdrop-filter: blur(14px);
     }
 
@@ -109,10 +132,12 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      border: 1px solid var(--violet);
+      border: 1px solid var(--gold);
       border-radius: 50%;
-      color: var(--violet);
-      font: 600 16px Syne;
+      color: var(--gold);
+      font: 400 21px "UnifrakturMaguntia", serif;
+      line-height: 1;
+      padding-bottom: 2px;
     }
 
     nav ul {
@@ -145,8 +170,8 @@
     }
 
     .nav-cta:hover {
-      border-color: var(--lime);
-      color: var(--lime);
+      border-color: var(--blood);
+      color: var(--gold);
     }
 
     /* ================= HERO ================= */
@@ -168,8 +193,8 @@
       right: -190px;
       top: 100px;
       border-radius: 50%;
-      background: var(--violet);
-      opacity: .12;
+      background: var(--blood);
+      opacity: .16;
       filter: blur(110px);
       pointer-events: none;
     }
@@ -186,7 +211,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      color: var(--lime);
+      color: var(--blood);
       margin-bottom: 25px;
     }
 
@@ -195,8 +220,8 @@
       height: 7px;
       display: inline-block;
       border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 15px rgba(213,243,107,.7);
+      background: var(--blood);
+      box-shadow: 0 0 15px rgba(179,18,46,.7);
     }
 
     h1 {
@@ -207,14 +232,30 @@
     }
 
     h1 em {
-      color: var(--violet);
+      color: var(--gold);
       font-style: normal;
+    }
+
+    h1 {
+      text-shadow: 2px 0 rgba(179,18,46,.4), -2px 0 rgba(201,162,39,.28);
+    }
+
+    h1:hover {
+      animation: glitch .3s steps(2, end) 2;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, 2px); }
+      100% { transform: translate(0); }
     }
 
     .hero-role {
       display: block;
       margin: 24px 0 12px;
-      color: var(--violet);
+      color: var(--gold);
       font: 600 19px Syne;
       letter-spacing: -.03em;
     }
@@ -244,21 +285,22 @@
       justify-content: center;
       min-height: 44px;
       padding: 14px 17px;
-      border: 1px solid var(--lime);
-      color: var(--lime);
+      border: 1px solid var(--blood);
+      color: var(--blood);
       font-size: 12px;
       transition: .2s ease;
     }
 
     .hero-action.primary {
-      background: var(--lime);
-      color: var(--ink);
+      background: var(--blood);
+      color: var(--paper);
     }
 
     .hero-action:hover {
-      background: var(--violet);
-      border-color: var(--violet);
-      color: var(--ink);
+      background: var(--blood);
+      border-color: var(--blood);
+      color: var(--paper);
+      box-shadow: 0 0 22px rgba(179,18,46,.45);
     }
 
     .hero-side {
@@ -282,7 +324,7 @@
     }
 
     .scroll-note span {
-      color: var(--violet);
+      color: var(--gold);
       font-size: 19px;
       margin-left: 10px;
     }
@@ -305,7 +347,7 @@
     }
 
     .ticker b {
-      color: var(--lime);
+      color: var(--blood);
       font-weight: 400;
     }
 
@@ -337,7 +379,7 @@
     }
 
     .section-number {
-      color: var(--violet);
+      color: var(--gold);
     }
 
     /* ================= PROJECTS ================= */
@@ -356,7 +398,7 @@
 
     .group-label {
       margin: 0 0 34px;
-      color: var(--pink);
+      color: var(--rose);
     }
 
     .project {
@@ -393,8 +435,8 @@
       padding: 12px;
       border: 1px solid var(--line);
       background:
-        radial-gradient(circle at 20% 20%, rgba(168,145,255,.10), transparent 35%),
-        #0d0c10;
+        radial-gradient(circle at 20% 20%, rgba(201,162,39,.08), transparent 35%),
+        #0b0a0d;
     }
 
     .project-gallery {
@@ -413,13 +455,13 @@
       display: block;
       object-fit: contain;
       object-position: center;
-      background: #111014;
+      background: #0d0b0e;
       border: 1px solid rgba(243,240,233,.08);
       transition: transform .5s ease, border-color .3s ease;
     }
 
     .project-gallery img:first-child {
-      background: #0e0d11;
+      background: #0b0a0d;
     }
 
     .project-gallery img + img {
@@ -428,7 +470,7 @@
 
     .project:hover .project-gallery img {
       transform: scale(1.015);
-      border-color: rgba(168,145,255,.28);
+      border-color: rgba(201,162,39,.30);
     }
 
     .visual-label {
@@ -437,8 +479,8 @@
       bottom: 24px;
       z-index: 2;
       padding: 9px 11px;
-      color: var(--ink);
-      background: var(--lime);
+      color: var(--paper);
+      background: var(--blood);
       font: 500 10px "DM Mono";
       text-transform: uppercase;
       box-shadow: 0 5px 25px rgba(0,0,0,.25);
@@ -446,7 +488,7 @@
 
     .project-type {
       margin-bottom: 14px;
-      color: var(--pink);
+      color: var(--rose);
     }
 
     .project h3 {
@@ -479,7 +521,7 @@
 
     .detail-list li::before {
       content: "— ";
-      color: var(--pink);
+      color: var(--rose);
     }
 
     .project-facts {
@@ -523,24 +565,25 @@
 
     .project-link {
       border: 1px solid var(--line);
-      color: var(--violet);
+      color: var(--gold);
     }
 
     .project-link:hover {
-      border-color: var(--violet);
+      border-color: var(--gold);
       color: var(--paper);
     }
 
     .demo-link {
-      background: var(--lime);
-      color: var(--ink);
-      border: 1px solid var(--lime);
+      background: var(--blood);
+      color: var(--paper);
+      border: 1px solid var(--blood);
       font-weight: 600;
     }
 
     .demo-link:hover {
-      background: var(--violet);
-      border-color: var(--violet);
+      background: var(--blood-bright);
+      border-color: var(--blood-bright);
+      box-shadow: 0 0 22px rgba(179,18,46,.45);
     }
 
     /* ================= ABOUT ================= */
@@ -593,7 +636,7 @@
     .service strong {
       display: block;
       margin-bottom: 30px;
-      color: var(--lime);
+      color: var(--blood);
       font: 18px "DM Mono";
     }
 
@@ -637,7 +680,7 @@
     .process strong {
       display: block;
       margin-bottom: 48px;
-      color: var(--violet);
+      color: var(--gold);
       font: 20px "DM Mono";
     }
 
@@ -669,10 +712,102 @@
     }
 
     .skill:hover {
-      border-color: var(--violet);
-      color: var(--violet);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
+
+    .service-price {
+      margin: 18px 0 0;
+      color: var(--gold);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ================= CERTIFICATES / EDUCATION ================= */
+
+    .cert-list,
+    .edu-list {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .cert {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: baseline;
+      padding: 24px 26px;
+      background: var(--ink);
+    }
+
+    .cert-num {
+      color: var(--blood);
+      font: 500 12px "DM Mono", monospace;
+    }
+
+    .cert h3 {
+      margin: 0 0 8px;
+      font: 600 20px/1.25 Syne, sans-serif;
+      letter-spacing: -.03em;
+    }
+
+    .cert p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cert a {
+      color: var(--gold);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cert a:hover {
+      color: var(--paper);
+      border-color: var(--gold);
+    }
+
+    .cert-code {
+      color: var(--gold);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .edu {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: baseline;
+      padding: 24px 26px;
+      background: var(--ink);
+    }
+
+    .edu h3 {
+      margin: 0 0 6px;
+      font: 600 20px/1.25 Syne, sans-serif;
+      letter-spacing: -.03em;
+    }
+
+    .edu p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .edu-when {
+      color: var(--gold);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
 
     /* ================= RESULTS ================= */
 
@@ -693,7 +828,7 @@
     .result strong {
       display: block;
       margin-bottom: 14px;
-      color: var(--lime);
+      color: var(--blood);
       font: 500 11px "DM Mono", monospace;
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -715,11 +850,11 @@
     .result p + p { margin-top: 10px; }
 
     .result a {
-      color: var(--violet);
+      color: var(--gold);
       border-bottom: 1px solid var(--line);
     }
 
-    .result a:hover { color: var(--paper); border-color: var(--violet); }
+    .result a:hover { color: var(--paper); border-color: var(--gold); }
 
     .results-note {
       margin: 26px 0 0;
@@ -783,7 +918,7 @@
     }
 
     .contact h2 em {
-      color: var(--violet);
+      color: var(--gold);
       font-style: normal;
     }
 
@@ -798,14 +933,15 @@
     .contact-link {
       flex: 0 0 auto;
       padding: 18px 20px;
-      background: var(--lime);
-      color: var(--ink);
+      background: var(--blood);
+      color: var(--paper);
       font-weight: 600;
       transition: .2s ease;
     }
 
     .contact-link:hover {
-      background: var(--violet);
+      background: var(--blood-bright);
+      box-shadow: 0 0 26px rgba(179,18,46,.45);
     }
 
     .contact-links {
@@ -826,8 +962,8 @@
     }
 
     .contact-links a:hover {
-      color: var(--lime);
-      border-color: var(--lime);
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
     /* ================= FOOTER ================= */
@@ -860,14 +996,15 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--lime);
+      outline: 2px solid var(--gold);
       outline-offset: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .ticker-inner,
-      .project-gallery img {
+      .project-gallery img,
+      h1:hover {
         animation: none;
         transition: none;
       }
@@ -939,6 +1076,9 @@
 
       .results-grid { grid-template-columns: minmax(0, 1fr); }
       .result { min-height: 0; padding: 22px; }
+
+      .cert { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .edu { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 
       .hero-side {
         max-width: 100%;
@@ -1056,7 +1196,7 @@
 
       .brand { font-size: 18px; gap: 8px; }
       .brand-mark { width: 27px; height: 27px; font-size: 14px; }
-      .nav-cta { max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
+      .nav-cta { display: none; } /* header CTA duplicado no hero — sem espaço em telas pequenas */
       .ticker { max-width: 100vw; }
 
       h1 { font-size: clamp(42px, 12.5vw, 56px); line-height: .95; }
@@ -1189,7 +1329,7 @@
 
       <div class="section-head">
         <h2>Projetos / Selected Work</h2>
-        <span class="section-number mono">01 / 06</span>
+        <span class="section-number mono">01 / 08</span>
       </div>
 
       <!-- GACHA -->
@@ -1384,6 +1524,133 @@
         </article>
 
       </div>
+
+      <!-- MORE PERSONAL PROJECTS -->
+      <div class="project-group">
+        <p class="group-label mono">mais projetos pessoais · more personal projects</p>
+
+        <!-- SPOTFLY -->
+        <article class="project reverse">
+
+          <div class="project-visual">
+            <div class="project-gallery">
+              <img src="spotfly2.png" alt="Spotfly — busca por clima e categorias">
+              <img src="spotfly.png" alt="Spotfly — tela inicial do player de música">
+            </div>
+            <span class="visual-label">frontend / pessoal</span>
+          </div>
+
+          <div>
+            <div class="project-type mono">04 — Spotfly</div>
+
+            <h3>Player de música completo em React e Vite.</h3>
+
+            <p>
+              <strong>Objetivo / Goal:</strong>
+              criar uma experiência de player de música independente, com busca e organização pessoal.
+            </p>
+
+            <p>
+              <strong>Solução / Solution:</strong>
+              aplicação em React + Vite com player funcional, playlists e músicas curtidas persistidas no navegador.
+            </p>
+
+            <ul class="detail-list">
+              <li>busca de faixas, álbuns, artistas e playlists</li>
+              <li>player com play/pause, anterior/próxima, progresso, volume, shuffle e repetição</li>
+              <li>músicas curtidas e playlists salvas no navegador</li>
+              <li>interface escura responsiva para desktop e celular</li>
+            </ul>
+
+            <div class="project-facts">
+              <div class="fact">
+                <small>tecnologias / stack</small>
+                <span>React · Vite · JavaScript · Lucide</span>
+              </div>
+
+              <div class="fact">
+                <small>tipo / type</small>
+                <span>Projeto pessoal · Frontend</span>
+              </div>
+            </div>
+
+            <div class="project-actions">
+              <a class="project-link"
+                 href="https://github.com/viole777/spotfly"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- MUNDO DE BLOCOS -->
+        <article class="project">
+
+          <div class="project-visual">
+            <div class="project-gallery">
+              <img src="mundodeblocos.png" alt="Mundo de Blocos — terreno voxel gerado por código">
+              <img src="mundodeblocos2.png" alt="Mundo de Blocos — jogando em primeira pessoa, com hotbar e controles na tela">
+            </div>
+            <span class="visual-label">jogo / pessoal</span>
+          </div>
+
+          <div>
+            <div class="project-type mono">05 — Mundo de Blocos</div>
+
+            <h3>Jogo sandbox de voxels no navegador.</h3>
+
+            <p>
+              <strong>Objetivo / Goal:</strong>
+              reconstruir o gênero sandbox de voxels para rodar no navegador, offline, sem código, texturas ou assets de terceiros.
+            </p>
+
+            <p>
+              <strong>Solução / Solution:</strong>
+              terreno procedural, texturas 16×16 geradas por código, sons sintetizados e física própria — tudo feito do zero.
+            </p>
+
+            <ul class="detail-list">
+              <li>terreno procedural com ruído Perlin, lagos, praias, árvores e minérios</li>
+              <li>quebrar e colocar blocos, inventário, voo e hotbar</li>
+              <li>texturas pixeladas 16×16 desenhadas em canvas, sons sintetizados</li>
+              <li>55 testes de lógica, jogável offline no navegador</li>
+            </ul>
+
+            <div class="project-facts">
+              <div class="fact">
+                <small>tecnologias / stack</small>
+                <span>JavaScript · Three.js · HTML · CSS</span>
+              </div>
+
+              <div class="fact">
+                <small>tipo / type</small>
+                <span>Projeto pessoal · Jogo</span>
+              </div>
+            </div>
+
+            <div class="project-actions">
+              <a class="demo-link"
+                 href="https://viole777.github.io/minecraft-REO/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Jogar online ↗
+              </a>
+
+              <a class="project-link"
+                 href="https://github.com/viole777/minecraft-REO"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+        </article>
+
+      </div>
     </div>
   </section>
 
@@ -1394,7 +1661,7 @@
 
       <div class="section-head">
         <h2>Resultados / Results</h2>
-        <span class="section-number mono">02 / 06</span>
+        <span class="section-number mono">02 / 08</span>
       </div>
 
       <div class="results-grid">
@@ -1464,7 +1731,7 @@
 
       <div class="section-head">
         <h2>Serviços / Services</h2>
-        <span class="section-number mono">03 / 06</span>
+        <span class="section-number mono">03 / 08</span>
       </div>
 
       <div class="services-grid">
@@ -1473,30 +1740,35 @@
           <strong>01</strong>
           <h3>Sites institucionais <span>Business websites</span></h3>
           <p>Sites profissionais para apresentar empresas, serviços, localização e formas de contato.</p>
+          <p class="service-price mono">a partir de R$ 150</p>
         </div>
 
         <div class="service">
           <strong>02</strong>
           <h3>Landing pages <span>Landing pages</span></h3>
           <p>Páginas objetivas para divulgar produtos, serviços, campanhas ou projetos.</p>
+          <p class="service-price mono">a partir de R$ 150</p>
         </div>
 
         <div class="service">
           <strong>03</strong>
           <h3>Aplicações web <span>Web applications</span></h3>
           <p>Sistemas personalizados com frontend, backend, APIs e banco de dados.</p>
+          <p class="service-price mono">sob consulta</p>
         </div>
 
         <div class="service">
           <strong>04</strong>
           <h3>APIs e backend <span>APIs & backend</span></h3>
           <p>Endpoints, regras de negócio, autenticação e integrações para sua aplicação.</p>
+          <p class="service-price mono">sob consulta</p>
         </div>
 
         <div class="service">
           <strong>05</strong>
           <h3>Manutenção <span>Maintenance</span></h3>
           <p>Correção de bugs, melhorias de interface e atualização de projetos existentes.</p>
+          <p class="service-price mono">sob consulta</p>
         </div>
 
       </div>
@@ -1509,7 +1781,7 @@
 
       <div class="section-head">
         <h2>Como trabalho / Process</h2>
-        <span class="section-number mono">04 / 06</span>
+        <span class="section-number mono">04 / 08</span>
       </div>
 
       <div class="process-grid">
@@ -1542,7 +1814,7 @@
 
       <div class="section-head">
         <h2>Sobre / About</h2>
-        <span class="section-number mono">05 / 06</span>
+        <span class="section-number mono">05 / 08</span>
       </div>
 
       <div class="intro">
@@ -1585,13 +1857,105 @@
     </div>
   </section>
 
+  <!-- FORMATION -->
+  <section id="formacao">
+    <div class="wrap">
+
+      <div class="section-head">
+        <h2>Formação / Education</h2>
+        <span class="section-number mono">06 / 08</span>
+      </div>
+
+      <div class="edu-list">
+
+        <div class="edu">
+          <div>
+            <h3>Escola do Futuro Paulo Renato de Souza</h3>
+            <p>Desenvolvimento Web.</p>
+          </div>
+          <span class="edu-when">em curso</span>
+        </div>
+
+        <div class="edu">
+          <div>
+            <h3>DIO — Digital Innovation One</h3>
+            <p>Projetos práticos em Node.js com certificados — ver abaixo.</p>
+          </div>
+          <span class="edu-when">2026</span>
+        </div>
+
+        <div class="edu">
+          <div>
+            <h3>Intercâmbio — Londres, Inglaterra</h3>
+            <p>Vivência em inglês e experiência internacional.</p>
+          </div>
+          <span class="edu-when">Londres</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificados">
+    <div class="wrap">
+
+      <div class="section-head">
+        <h2>Certificados / Certificates</h2>
+        <span class="section-number mono">07 / 08</span>
+      </div>
+
+      <div class="cert-list">
+
+        <div class="cert">
+          <span class="cert-num mono">01</span>
+          <div>
+            <h3>Simulador de Corridas do Mario Kart com Node.js</h3>
+            <p>
+              DIO · 09 de abril de 2026 · 2 horas ·
+              <a href="https://github.com/viole777/projeto-dio-mario-kart" target="_blank" rel="noopener noreferrer">repositório do projeto ↗</a>
+            </p>
+          </div>
+          <span class="cert-code mono">código YPTE3T8T</span>
+        </div>
+
+        <div class="cert">
+          <span class="cert-num mono">02</span>
+          <div>
+            <h3>Carrinho de Compras da Shopee com Node.js</h3>
+            <p>
+              DIO · 16 de abril de 2026 · 2 horas ·
+              <a href="https://github.com/viole777/projeto-carrinho-da-shopee" target="_blank" rel="noopener noreferrer">repositório do projeto ↗</a>
+            </p>
+          </div>
+          <span class="cert-code mono">código QMEQ5QZG</span>
+        </div>
+
+        <div class="cert">
+          <span class="cert-num mono">03</span>
+          <div>
+            <h3>Criando um Gerador de QR Codes para E-commerces com Node.js</h3>
+            <p>
+              DIO · 17 de abril de 2026 · 2 horas ·
+              <a href="https://github.com/viole777/projeto-qrcode" target="_blank" rel="noopener noreferrer">repositório do projeto ↗</a>
+            </p>
+          </div>
+          <span class="cert-code mono">código FMXF87EZ</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
   <!-- STACK -->
   <section>
     <div class="wrap">
 
       <div class="section-head">
         <h2>Tecnologias / Stack</h2>
-        <span class="section-number mono">06 / 06</span>
+        <span class="section-number mono">08 / 08</span>
       </div>
 
       <div class="skills">
