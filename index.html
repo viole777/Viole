@@ -10,7 +10,6 @@
   <meta property="og:title" content="Luiz Guilherme — Web Developer">
   <meta property="og:description" content="Websites e aplicações web full-stack desenvolvidos sob medida.">
   <meta property="og:type" content="website">
-    <meta property="og:image" content="https://viole777.github.io/Viole/sentinela.png">
 
   <title>Luiz Guilherme — Web Developer</title>
 
@@ -375,9 +374,8 @@
 
     .section-head h2 {
       margin: 0;
-      font: 700 clamp(32px, 5vw, 60px)/1.15 Syne;
+      font: 700 clamp(32px, 5vw, 60px)/1 Syne;
       letter-spacing: -.07em;
-      padding-bottom: 0.12em;
     }
 
     .section-number {
@@ -455,7 +453,7 @@
       min-width: 0;
       min-height: 0;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       background: #0d0b0e;
       border: 1px solid rgba(243,240,233,.08);
@@ -1135,7 +1133,7 @@
         height: auto;
         aspect-ratio: auto;
         max-height: 460px;
-        object-fit: cover;
+        object-fit: contain;
       }
 
       .project-gallery img + img {
@@ -1643,6 +1641,78 @@
 
               <a class="project-link"
                  href="https://github.com/viole777/minecraft-REO"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+
+      <!-- CLÍNICA VITTA (DEMO) -->
+      <div class="project-group">
+        <p class="group-label mono">demonstração para clientes locais · local business demo</p>
+
+        <article class="project reverse">
+
+          <div class="project-visual">
+            <div class="project-gallery">
+              <div style="grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;padding:28px;background:#f4f1ea;color:#14120e;border:1px solid rgba(243,240,233,.08)">
+                <span style="font:500 10px 'DM Mono';letter-spacing:.18em;text-transform:uppercase;color:#8a8378">landing page · demonstração</span>
+                <span style="margin-top:10px;font:700 44px/1.05 Syne;letter-spacing:-.04em">Clínica<br>Vitta</span>
+                <span style="margin-top:14px;font-size:13px;color:#5c564c">Especialidades, horários e agendamento pelo WhatsApp.</span>
+              </div>
+            </div>
+            <span class="visual-label">demo / clínica</span>
+          </div>
+
+          <div>
+            <div class="project-type mono">06 — Clínica Vitta (demo)</div>
+
+            <h3>Landing page para clínica, pronta para captar pacientes.</h3>
+
+            <p>
+              <strong>Objetivo / Goal:</strong>
+              mostrar como uma clínica local pode apresentar especialidades, horários e agendamento em uma página única, rápida e confiável.
+            </p>
+
+            <p>
+              <strong>Solução / Solution:</strong>
+              página de demonstração em estilo minimalista suíço, com hierarquia clara, chamadas diretas para o WhatsApp e carregamento leve no celular.
+            </p>
+
+            <ul class="detail-list">
+              <li>especialidades, horários de atendimento e como funciona o agendamento</li>
+              <li>botões de WhatsApp em pontos estratégicos da página</li>
+              <li>responsiva, pensada primeiro para o celular</li>
+              <li>demonstração fictícia, adaptável para qualquer clínica real</li>
+            </ul>
+
+            <div class="project-facts">
+              <div class="fact">
+                <small>tecnologias / stack</small>
+                <span>HTML · CSS · JavaScript</span>
+              </div>
+
+              <div class="fact">
+                <small>tipo / type</small>
+                <span>Demonstração · Landing page</span>
+              </div>
+            </div>
+
+            <div class="project-actions">
+              <a class="demo-link"
+                 href="https://viole777.github.io/clinica-demo/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Ver demonstração ↗
+              </a>
+
+              <a class="project-link"
+                 href="https://github.com/viole777/clinica-demo"
                  target="_blank"
                  rel="noopener noreferrer">
                 GitHub ↗
